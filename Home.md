@@ -1,3 +1,16 @@
+[image_url_01]:https://fileresources.oss-cn-beijing.aliyuncs.com/github_images/RecommendationSystem-OnlineAnalysis.wiki/1.png
+[image_url_02]:https://fileresources.oss-cn-beijing.aliyuncs.com/github_images/RecommendationSystem-OnlineAnalysis.wiki/2.png
+[image_url_03]:https://fileresources.oss-cn-beijing.aliyuncs.com/github_images/RecommendationSystem-OnlineAnalysis.wiki/3.png
+[image_url_04]:https://fileresources.oss-cn-beijing.aliyuncs.com/github_images/RecommendationSystem-OnlineAnalysis.wiki/4.png
+
+
+[tex_01]:https://latex.codecogs.com/gif.latex?\fn_cs&space;\displaystyle&space;\\&space;W_{uv1}=\frac{|N_(u)&space;\cap&space;N_(v)|}{|N_(u)&space;\cup&space;N_(v)|}&space;\\&space;\\&space;W_{uv2}=\frac{|N_(u)&space;\cap&space;N_(v)|}{\sqrt{|N_(u)&space;||&space;N_(v)|}}&space;\\&space;\\&space;\\&space;W=\frac{W_{uv1}&plus;W_{uv2}}{2}
+[tex_02]:https://latex.codecogs.com/gif.latex?\fn_cs&space;\displaystyle&space;W_{uv}=\frac{\sum_{i&space;\in&space;N_(u)&space;\cap&space;N_(v)}{\frac{1}{\log1&plus;|N_(i)|}}}{\sqrt{|N_(u)&space;||&space;N_(v)|}}
+[tex_03]:https://latex.codecogs.com/gif.latex?\fn_cs&space;\displaystyle&space;p(u,i)=\sum_{v&space;\in&space;S(u,K)&space;\cap&space;N(i)}{w_{uv}r_{vi}}
+[tex_04]:https://latex.codecogs.com/gif.latex?\fn_cs&space;\displaystyle&space;W_{ij}=\frac{\sum_{u&space;\in&space;N_(i)&space;\cap&space;N_(j)}{\frac{1}{\log1&plus;|N_(u)|}}}{\sqrt{|N_(i)&space;||&space;N_(j)|}}
+[tex_05]:https://latex.codecogs.com/gif.latex?\fn_cs&space;\displaystyle&space;P_{uj}=\sum_{i&space;\in&space;N(u)&space;\cap&space;S(j,K)}{w_{ji}r_{ui}}
+
+
 - **摘要**：
 随着互联网的不断发展,网上购物也成为了一种非常流行的方式,如今基于网上购物的平台越来越多,特别是淘宝这样的C2C模式的出现,极大的推动了国内网络购物的发展。网络购物实现了商品的另一种销售方式,这种方式极大的避免的传统店面销售模式的弊端,有效的解决了对长尾商品进行的销售和展现。用户通过网络进行购物,将极大的节省了用户时间,同时也提高了用户的时间收益。但是网络购物也会出现信息过载的情况,平台将所有的商品信息进行展现,用户可以通过搜索功能进行一定的信息过载处理,然而用户在没有明确目的的情况下无法处理信息过载的问题。如何利用推荐系统为用户处理信息过载的问题成为了电商平台急需解决的问题。本文正是在这样的背景下提出了基于电商平台的个性化推荐系统的设计与实现。通过个性化推荐可以有效提高用户对商品信息的处理能力,从而提高整个平台的购买转化率。本项目的主要内容如下所示:对系统展开了详细的需求分析,主要从系统建设目标、系统的可行性分析、功能需求分析以及系统非功能需求等方面展开分析,其中功能需求分析主要从系统的总体需求分析和系统的功能需求分析两个方面展开。在需求分析的基础上对系统进行了设计和实现。系统设计主要包括系统的架构设计和系统的模块设计,系统模块主要包括数据处理模块、个性化推荐算法模块、推荐结果处理模块、推荐请求处理模块、商品管理模块以及用户管理模块。在系统设计的基础上对系统进行实现,本项目采用Hadoop进行日志存储和日志的ETL,其中日志的ETL过程采用了hive工具进行分析,并最终将数据存储在HDFS上。接着着重实现了个性化推荐算法模块,主要实现了协同过滤算法中基于用户的过滤和基于物品的过滤。其次对个性化推荐算法模块计算的结果进行处理,包括过滤和排名处理,从而有效的提高了用户个性化推荐列表的新颖度。最后系统需要通过http请求从推荐系统获取用户的推荐列表。 
 
@@ -20,12 +33,14 @@
   本推荐项目系统采用当今主流的大数据处理流程进行数据的采集，去噪，存储，分析工作的方式，可视化界面采用Android APP的编写方式进行展示，后台的商品数据通过爬取主流电商网站进行获取，整个大数据分析系统通过对用户系统缠身的行为数据进行分析实现对用户个性化推荐
 ## 项目技术路线
   个性化推荐基于用户的历史行为做出的内容推荐，也就是说我们需要通过先收集到用户的行为数据，然后加以分析才能得到对用户的推荐结果下面的示意图即为我们这个推荐系统的整体架构图：
+![技术路线][image_url_01]
 
-![技术路线](https://fileresources.oss-cn-beijing.aliyuncs.com/github_images/RecommendationSystem-OnlineAnalysis.wiki/1.png)
+
+
 
 **Online部分架构图:**
 
-![Online部分架构图](https://fileresources.oss-cn-beijing.aliyuncs.com/github_images/RecommendationSystem-OnlineAnalysis.wiki/2.png)
+![Online部分架构图][image_url_02]
 
 **核心模块**
 - 业务网关，推荐服务的入口，负责推荐请求的合法性检查，组装请求响应的结果。
@@ -37,7 +52,7 @@
 - 用户行为数据，从gateway到Flume agent，然后到kafka，为后面online，realtime userprofile部分的提供实时数据，也为offline部分的数据存储系统提供数据。
 
 **Offline部分架构图**
-![Offline架构图](https://fileresources.oss-cn-beijing.aliyuncs.com/github_images/RecommendationSystem-OnlineAnalysis.wiki/3.png)
+![Offline架构图][image_url_03]
 
   从框架的角度看，推荐系统基本可以分为数据层、召回层、排序层。
 数据层包括数据生成和数据存储，主要是利用各种数据处理工具对原始日志进行清洗，处理成格式化的数据，落地到不同类型的存储系统中，供下游的算法和模型使用。
@@ -67,7 +82,8 @@ userprofile：对用户属性和行为等信息进行采集和统计，为后续
 
 ###  协同过滤
 协同过滤（Collaborative Filtering）可说是推荐系统里资历最老最经典的一种算法了，如 userCF、itemCF。原理是基于用户对内容的行为协同，为某一用户没有看过的某条内容作出点击预测。实现方法有很多种，如传统的 Memory-based 方法、基于矩阵分解的方法（LFM/SVD/SDV++）、基于 DNN 的方法。以 item-based CF 举例
-![item-based](https://fileresources.oss-cn-beijing.aliyuncs.com/github_images/RecommendationSystem-OnlineAnalysis.wiki/4.png)
+
+![item-based][image_url_04]
 
 根据用户点击行为，我们可以统计出 item-item 的共现矩阵（矩阵单元内为 item i 与 item j 共同被用户点击的次数），再依此通过Jaccard相似度/余弦相似度/欧氏距离得出 item 相似度矩阵，最后根据用户的点击记录检索出 topK 相似的内容推荐给用户。在计算过程中需要考虑一些因素，比如热门物品对相似度计算的影响、不同倾向的用户的影响等等。
 
@@ -79,23 +95,17 @@ userprofile：对用户属性和行为等信息进行采集和统计，为后续
 **基于用户的协同过滤算法：**
 这个思想是我们整个产品的主流思想：也就是前面我们提到的我们为所有用户都建立行为树，用户日常行为所建立的树进行构造一个小型的临时行为池，在这个临时的行为池里面我们首先进行一次规约算法，将用户的多次行为归类，然后储存在我们总的行为池里面，在另一个用户在使用我们产品时候，我们再根据用户所建立的临时行为池与我们总的用户行为池进行比对，如果池中有历史的行为树与当前用户的行为匹配，那我们就会根据池中行为树信息进行给用户的推荐;
 这里面涉及到当前用户与池中用户的相似度 计算问题：我们大概实现的思路也就是    首先给定用户u和用户v  N(u)表示用户u曾经有过正反馈的事物的集合，   N(v)也就是用户v曾经有过的正反馈的事物集合，那我们就可以通过公式进行计算相似度
-$$
-\displaystyle W_{uv1}=\frac{|N_(u) \cap N_(v)|}{|N_(u) \cup N_(v)|} \\ \\
-W_{uv2}=\frac{|N_(u) \cap N_(v)|}{\sqrt{|N_(u) || N_(v)|}}
-\\ \\ \\
-W=\frac{W_{uv1}+W_{uv2}}{2}
-$$
+
+![][tex_01]
+
 第一行公式是基于Jaccard的公式，第二行是基于余弦的相似度计算公式，我们首先使用两个公式分别计算出一个值后最后进行居中我们到了这里基本也算完成了用户相似度的计算，然而我们又需要回到前面的那个问题也就是数据的去燥处理,例如两个用户如果同时对一个我们热门推荐的事物感兴趣，这并不能够说明他们具有相同的兴趣爱好，所以我们要对热门推荐的事物进行一定的惩罚：
 
-$$
-\displaystyle W_{uv}=\frac{\sum_{i \in N_(u) \cap N_(v)}{\frac{1}{\log1+|N_(i)|}}}{\sqrt{|N_(u) || N_(v)|}}
-$$
+![][tex_02]
 
 这样我们便得到了真实的两个用户行为的相似度；接下来就会使用UserCF算法 对用户u推荐和他行为最相似的k个用户行为进行推荐
 
-$$
-\displaystyle p(u,i)=\sum_{v \in S(u,K) \cap N(i)}{w_{uv}r_{vi}}
-$$
+![][tex_03]
+
 其中，S(u, K)包含和用户u兴趣最接近的K个用户，N(i)是对物品i有过行为的用户集合，wuv 是用户u和用户v的兴趣相似度，rvi代表用户v对物品i的兴趣.
 
  
@@ -105,10 +115,13 @@ $$
 基于事物的协同过滤算法，与上面的区别点在与我们通过事物的相似度为用户推荐用户以前感兴趣的事物的相似事物，
 
 第一步还是计算相似度不过是物品间的相似度，物品相似度计算就涉及到一个问题，如假设一个喜欢非常多的书籍于是 他所喜欢的书籍就与池中大多数的书籍都具有相关性,那么通过前面的公式计算出来的相似度就会极度趋于1，所以我们就需要通过IUF 参数来修正物品相似度的计算公式：
-$$
-\displaystyle W_{ij}=\frac{\sum_{u \in N_(i) \cap N_(j)}{\frac{1}{\log1+|N_(u)|}}}{\sqrt{|N_(i) || N_(j)|}}
-$$
+
+![][tex_04]
+
+
 在得到事物的相似度后，Item-CF 通过如下公式计算用户u对一个事物j的兴趣:
-$$\displaystyle P_{uj}=\sum_{i \in N(u) \cap S(j,K)}{w_{ji}r_{ui}}$$
+
+![][tex_05]
+
 
 
