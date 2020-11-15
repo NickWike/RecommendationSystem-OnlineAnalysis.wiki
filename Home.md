@@ -21,7 +21,7 @@
 ## 项目技术路线
   个性化推荐基于用户的历史行为做出的内容推荐，也就是说我们需要通过先收集到用户的行为数据，然后加以分析才能得到对用户的推荐结果下面的示意图即为我们这个推荐系统的整体架构图：
 
-![技术路线](1.png)
+![技术路线](https://raw.githubusercontent.com/wiki/NickWike/RecommendationSystem-OnlineAnalysis/1.png)
 
 **Online部分架构图:**
 
