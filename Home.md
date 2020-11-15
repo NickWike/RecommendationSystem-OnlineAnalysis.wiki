@@ -21,11 +21,11 @@
 ## 项目技术路线
   个性化推荐基于用户的历史行为做出的内容推荐，也就是说我们需要通过先收集到用户的行为数据，然后加以分析才能得到对用户的推荐结果下面的示意图即为我们这个推荐系统的整体架构图：
 
-![技术路线](images/1.png)
+![技术路线](https://fileresources.oss-cn-beijing.aliyuncs.com/github_images/RecommendationSystem-OnlineAnalysis.wiki/1.png)
 
 **Online部分架构图:**
 
-![Online部分架构图](2.png)
+![Online部分架构图](https://fileresources.oss-cn-beijing.aliyuncs.com/github_images/RecommendationSystem-OnlineAnalysis.wiki/2.png)
 
 **核心模块**
 - 业务网关，推荐服务的入口，负责推荐请求的合法性检查，组装请求响应的结果。
@@ -37,7 +37,7 @@
 - 用户行为数据，从gateway到Flume agent，然后到kafka，为后面online，realtime userprofile部分的提供实时数据，也为offline部分的数据存储系统提供数据。
 
 **Offline部分架构图**
-![Offline架构图](3.png)
+![Offline架构图](https://fileresources.oss-cn-beijing.aliyuncs.com/github_images/RecommendationSystem-OnlineAnalysis.wiki/3.png)
 
   从框架的角度看，推荐系统基本可以分为数据层、召回层、排序层。
 数据层包括数据生成和数据存储，主要是利用各种数据处理工具对原始日志进行清洗，处理成格式化的数据，落地到不同类型的存储系统中，供下游的算法和模型使用。
@@ -67,7 +67,7 @@ userprofile：对用户属性和行为等信息进行采集和统计，为后续
 
 ###  协同过滤
 协同过滤（Collaborative Filtering）可说是推荐系统里资历最老最经典的一种算法了，如 userCF、itemCF。原理是基于用户对内容的行为协同，为某一用户没有看过的某条内容作出点击预测。实现方法有很多种，如传统的 Memory-based 方法、基于矩阵分解的方法（LFM/SVD/SDV++）、基于 DNN 的方法。以 item-based CF 举例
-![item-based](4.png)
+![item-based](https://fileresources.oss-cn-beijing.aliyuncs.com/github_images/RecommendationSystem-OnlineAnalysis.wiki/4.png)
 
 根据用户点击行为，我们可以统计出 item-item 的共现矩阵（矩阵单元内为 item i 与 item j 共同被用户点击的次数），再依此通过Jaccard相似度/余弦相似度/欧氏距离得出 item 相似度矩阵，最后根据用户的点击记录检索出 topK 相似的内容推荐给用户。在计算过程中需要考虑一些因素，比如热门物品对相似度计算的影响、不同倾向的用户的影响等等。
 
