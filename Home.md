@@ -1,7 +1,7 @@
-[image_url_01]:https://fileresources.oss-cn-beijing.aliyuncs.com/github_images/RecommendationSystem-OnlineAnalysis.wiki/1.png
-[image_url_02]:https://fileresources.oss-cn-beijing.aliyuncs.com/github_images/RecommendationSystem-OnlineAnalysis.wiki/2.png
-[image_url_03]:https://fileresources.oss-cn-beijing.aliyuncs.com/github_images/RecommendationSystem-OnlineAnalysis.wiki/3.png
-[image_url_04]:https://fileresources.oss-cn-beijing.aliyuncs.com/github_images/RecommendationSystem-OnlineAnalysis.wiki/4.png
+[image_url_01]:https://fileresources.oss-cn-beijing.aliyuncs.com/github_images/RecommendationSystem-OnlineAnalysis.wiki/01.png
+[image_url_02]:https://fileresources.oss-cn-beijing.aliyuncs.com/github_images/RecommendationSystem-OnlineAnalysis.wiki/02.png
+[image_url_03]:https://fileresources.oss-cn-beijing.aliyuncs.com/github_images/RecommendationSystem-OnlineAnalysis.wiki/03.png
+[image_url_04]:https://fileresources.oss-cn-beijing.aliyuncs.com/github_images/RecommendationSystem-OnlineAnalysis.wiki/04.png
 
 
 [tex_01]:https://latex.codecogs.com/gif.latex?\fn_cs&space;\displaystyle&space;\\&space;W_{uv1}=\frac{|N_(u)&space;\cap&space;N_(v)|}{|N_(u)&space;\cup&space;N_(v)|}&space;\\&space;\\&space;W_{uv2}=\frac{|N_(u)&space;\cap&space;N_(v)|}{\sqrt{|N_(u)&space;||&space;N_(v)|}}&space;\\&space;\\&space;\\&space;W=\frac{W_{uv1}&plus;W_{uv2}}{2}
